@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGE Coding Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Платформа для подготовки к ЕГЭ по информатике</h1>
+        </header>
+        
+        <div class="ide-container">
+            <!-- Problem Display Section -->
+            <div class="problem-section">
+                <div class="problem-header">
+                    <h2>Задача <span id="ege-number">1</span></h2>
+                </div>
+                <div class="problem-meta">
+                    <p><strong>ID задачи:</strong> <span id="problem-id">-</span></p>
+                    <p><strong>Тема:</strong> <span id="problem-theme">-</span></p>
+                </div>
+                <div class="problem-content">
+                    <p id="conditions">Условие задачи будет отображаться здесь. Введите код в редакторе слева и нажмите "Выполнить", чтобы проверить решение.</p>
+                </div>
+                <div class="problem-navigation">
+                    <button id="prev-problem" disabled>&lt; Предыдущая</button>
+                    <button id="next-problem">Следующая &gt;</button>
+                </div>
+                <div class="answer-section">
+                    <label for="answer-input">Ответ:</label>
+                    <input type="text" id="answer-input" placeholder="Введите ваш ответ">
+                    <button id="submit-answer">Отправить</button>
+                </div>
+            </div>
+            
+            <!-- Code Editor Section -->
+            <div class="editor-section">
+                <div class="editor-header">
+                    <h3>Редактор кода</h3>
+                    <div class="editor-controls">
+                        <button id="run-code">Выполнить</button>
+                        <button id="reset-code">Сбросить</button>
+                    </div>
+                </div>
+                <div id="editor" class="editor-area"></div>
+                <div class="output-section">
+                    <h4>Вывод:</h4>
+                    <pre id="output"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load Monaco Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+    
+    <!-- Load Skulpt for Python execution -->
+    <script src="https://skulpt.org/js/skulpt.min.js"></script>
+    <script src="https://skulpt.org/js/skulpt-stdlib.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
